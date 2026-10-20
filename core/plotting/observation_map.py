@@ -189,6 +189,9 @@ def plot_observation_map(
         fig.update_layout(map_center={"lat": (min(lats) + max(lats)) / 2, "lon": (min(lons) + max(lons)) / 2})
     fig.update_layout(
         map_zoom=(zoom + 0.9) if zoom else zoom,
+        # With this, when Streamlit re-sends the figure Plotly keeps a view that was set after the chart was
+        # built (see components/map_view_keeper.py) instead of overwriting it with the starting view.
+        map_uirevision="observation-map-view",
         height=820,
         showlegend=True,
         legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0, itemsizing="constant"),

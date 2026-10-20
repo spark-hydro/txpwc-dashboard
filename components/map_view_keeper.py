@@ -8,10 +8,14 @@ This drops a tiny script into the page. It runs in an invisible iframe, but inst
 *parent* page (the same-origin trick the kiosk's touch effect uses), because Streamlit also recreates the
 iframe on a rerun and anything living inside it would stop.
 
-How it tells the user from Plotly: when the user pans or zooms, Plotly records the new view in the chart's
-layout (``_fullLayout.map.zoom / center``); when Plotly itself resets the view it does not. So a fresh map
-is held at the remembered view until its layout shows the user has moved it, and from then on the user's
-moves are the ones remembered.
+The watcher remembers the map's view whenever the user stops moving it. When a fresh map appears it sets
+that view through Plotly (``relayout``) the moment the map exists -- before the background tiles have drawn,
+so there is no visible jump.
+
+Plotly can put the starting view back a few seconds later (Streamlit re-sends the figure), so for a while the
+watcher re-applies the remembered view whenever the chart's layout is back at exactly the starting view.
+That is also how it tells Plotly from the user: a view that is neither the starting one nor the one it set
+is a move by the user, and from then on the user's moves are the ones remembered.
 """
 
 from __future__ import annotations
@@ -31,6 +35,34 @@ _SCRIPT = """
       const L = gd._fullLayout && gd._fullLayout.map;
       return L ? { zoom: L.zoom, lat: L.center.lat, lon: L.center.lon } : null;
     }
+    function same(a, b) {
+      return !!a && !!b && Math.abs(a.zoom - b.zoom) < 1e-6 && Math.abs(a.lat - b.lat) < 1e-6 &&
+             Math.abs(a.lon - b.lon) < 1e-6;
+    }
+    function apply(gd, m, saved) {
+      const update = { 'map.center': { lat: saved.center[1], lon: saved.center[0] }, 'map.zoom': saved.zoom };
+      return Promise.resolve(window.Plotly.relayout(gd, update)).catch(function () { m.jumpTo(saved); });
+    }
+    function watch(gd, m, saved, orig) {
+      const applied = saved ? { zoom: saved.zoom, lat: saved.center[1], lon: saved.center[0] } : orig;
+      const giveUpAt = Date.now() + 15000;
+      // 'reset': Plotly put the starting view back; 'ours': the view we set; 'user': anything else
+      function kind() {
+        const now = layoutView(gd);
+        if (same(now, orig)) return 'reset';
+        if (same(now, applied)) return 'ours';
+        return 'user';
+      }
+      const hold = setInterval(function () {
+        if (kind() === 'user' || Date.now() > giveUpAt) { clearInterval(hold); return; }
+        if (saved && kind() === 'reset') apply(gd, m, saved);
+      }, 200);
+      m.on('moveend', function () {
+        if (kind() !== 'user') return;       // only the user's moves are remembered
+        const c = m.getCenter();
+        window.__txpwcObsView = { center: [c.lng, c.lat], zoom: m.getZoom() };
+      });
+    }
     setInterval(function () {
       const plots = document.querySelectorAll('.js-plotly-plot');
       for (const gd of plots) {
@@ -38,33 +70,16 @@ _SCRIPT = """
         const sub = gd._fullLayout && gd._fullLayout.map && gd._fullLayout.map._subplot;
         const m = sub && sub.map;
         if (!m || gd.__txpwcViewKept) continue;
-        gd.__txpwcViewKept = true;          // handle each new map only once
-        const start = layoutView(gd);       // the view Streamlit built the chart with
+        gd.__txpwcViewKept = true;           // handle each new map only once
+        const orig = layoutView(gd);         // the starting view Streamlit built the chart with
         const saved = window.__txpwcObsView;
-        const giveUpAt = Date.now() + 15000;
-        let userMoved = false;
-        function checkUser() {
-          const now = layoutView(gd);
-          if (!userMoved && now && start &&
-              (Math.abs(now.zoom - start.zoom) > 1e-6 || Math.abs(now.lat - start.lat) > 1e-6 ||
-               Math.abs(now.lon - start.lon) > 1e-6)) userMoved = true;
-          return userMoved;
+        if (saved && window.Plotly) {
+          apply(gd, m, saved).then(function () { watch(gd, m, saved, orig); });
+        } else {
+          watch(gd, m, saved, orig);
         }
-        // Until the user moves the map, keep putting the remembered view back: Plotly re-applies
-        // its starting view a few seconds after building the map.
-        const hold = setInterval(function () {
-          if (checkUser() || !saved || Date.now() > giveUpAt) { clearInterval(hold); return; }
-          const c = m.getCenter();
-          if (Math.abs(m.getZoom() - saved.zoom) > 0.01 || Math.abs(c.lng - saved.center[0]) > 1e-4 ||
-              Math.abs(c.lat - saved.center[1]) > 1e-4) m.jumpTo(saved);
-        }, 250);
-        m.on('moveend', function () {
-          if (!checkUser()) return;         // only the user's moves are remembered
-          const c = m.getCenter();
-          window.__txpwcObsView = { center: [c.lng, c.lat], zoom: m.getZoom() };
-        });
       }
-    }, 200);
+    }, 40);
   } + ')();';
   const s = P.document.createElement('script');
   s.textContent = code;
