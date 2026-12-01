@@ -5,15 +5,20 @@ The study area is the **Pecos River Basin**, which was selected to evaluate the 
 
 The current Pecos River model domain includes:
 
-- **Watershed area:** approximately 121,404 km²  
-- **Subbasins:** 460  
-- **HRUs:** 2,874  
-- **Land use classes:** 13  
-- **Soil classes:** 18
+- **Watershed area:** approximately 114,061 km²  
+- **Subbasins:** 309 (4,783 landscape units and 29,644 HRUs)  
+- **Stream channels:** about 2,400  
+- **Elevation:** 333 to 3,961 m, mean 1,263 m  
+- **Land use:** 19 SWAT land use classes, mostly rangeland and shrub (about 91 %), with cropland about 9 %  
+- **Soils:** about 1,375 gSSURGO map units
 
 <p align="center"><a href="https://raw.githubusercontent.com/spark-hydro/txpwc-dashboard/main/resources/content/images/study_area.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/spark-hydro/txpwc-dashboard/main/resources/content/images/study_area.png" width="500" style="cursor:zoom-in;"></a></p>
 
-*Figure 1. Pecos River Basin study area and model domain. Tap / click to zoom.*
+*Figure 1. Pecos River Basin study area. Tap / click to zoom.*
+
+<p align="center"><a href="https://raw.githubusercontent.com/spark-hydro/txpwc-dashboard/main/resources/content/images/model_domain.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/spark-hydro/txpwc-dashboard/main/resources/content/images/model_domain.png" width="600" style="cursor:zoom-in;"></a></p>
+
+*Figure 2. Model domain: the 309 subbasins, the main river network and the five reservoirs, over terrain elevation. Tap / click to zoom.*
 
 ## SWAT+gwflow Model Construction
 
@@ -36,18 +41,21 @@ In this project, the framework is used to simulate:
 
 <p align="center"><a href="https://raw.githubusercontent.com/spark-hydro/txpwc-dashboard/main/resources/content/images/swat+gwflow_framework.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/spark-hydro/txpwc-dashboard/main/resources/content/images/swat+gwflow_framework.png" width="1000" style="cursor:zoom-in;"></a></p>
 
-*Figure 2. SWAT+gwflow conceptual framework used in the Pecos River Basin. Tap / click to zoom.*
+*Figure 3. SWAT+gwflow conceptual framework used in the Pecos River Basin. Tap / click to zoom.*
 
 ## Model Inputs and Configuration
 
-The Pecos River Basin model was developed using datasets and workflows adapted from the **CoSWAT framework**. The model setup shown in the presentation includes the following main inputs: 
+The Pecos River Basin model was built from the public datasets below.
 
-- **DEM:** ASTER Global DEM  
-- **Land use:** ESA land cover data  
-- **Soils:** FAO soil data  
-- **Weather:** reanalysis forcing through the ISIMIP framework  
+| Data | Source | Link |
+|---|---|---|
+| Elevation (DEM) | USGS 3DEP, 1/3 arc-second (~10 m), resampled to 30 m | [usgs.gov/3d-elevation-program](https://www.usgs.gov/3d-elevation-program) |
+| Land use | Cropland Data Layer (CDL) 2018, USDA NASS, 30 m | [nass.usda.gov/Research_and_Science/Cropland/Release](https://www.nass.usda.gov/Research_and_Science/Cropland/Release/index.php) |
+| Soil | gSSURGO FY2026, USDA NRCS | [nrcs.usda.gov/…/gssurgo](https://www.nrcs.usda.gov/resources/data-and-reports/gridded-soil-survey-geographic-gssurgo-database) |
+| Rain and temperature | NOAA NCEI, 129 stations | [ncei.noaa.gov/cdo-web](https://www.ncei.noaa.gov/cdo-web/) |
+| Gap filling (weather) | gridMET | [climatologylab.org/gridmet](https://www.climatologylab.org/gridmet.html) |
 
-The development workflow shown in the presentation includes:
+The development workflow includes:
 
 - Watershed delineation and preprocessing  
 - Model setup using **QSWAT+**  
@@ -55,9 +63,9 @@ The development workflow shown in the presentation includes:
 - Model execution using **SWAT+ executable tools**  
 - Preparation for server-based evaluation and dashboard integration
 
-<p align="center"><a href="https://raw.githubusercontent.com/spark-hydro/txpwc-dashboard/main/resources/content/images/dataset.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/spark-hydro/txpwc-dashboard/main/resources/content/images/dataset.png" width="1000" style="cursor:zoom-in;"></a></p>
+<p align="center"><a href="https://raw.githubusercontent.com/spark-hydro/txpwc-dashboard/main/resources/content/images/model_setup.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/spark-hydro/txpwc-dashboard/main/resources/content/images/model_setup.png" width="1000" style="cursor:zoom-in;"></a></p>
 
-*Figure 3. Pecos River model setup and preprocessing workflow. Tap / click to zoom.*
+*Figure 4. Land use, soil hydrologic group and slope classes used to build the 29,644 HRUs. Tap / click to zoom.*
 
 ## Solute Transport and Produced Water Representation
 
