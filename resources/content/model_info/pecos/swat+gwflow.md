@@ -89,15 +89,15 @@ This is important for the TxPWC project because treated produced water assessmen
 
 1. **Groundwater (initial).** Every groundwater cell starts with a fixed concentration set by latitude zone: chloride 300, 750 and 1,500 g/m³ from north to south.
 2. **Soil, aquifer and channels (initial).** Soil water (chloride 600 g/m³) and the lumped aquifer (900 g/m³) start with one value for the whole basin. The river channels start in four zones, from 240 to 1,545 g/m³.
-3. **Point sources (daily, 2000–2025).** Two constant daily loads are added to the river: the Malaga Bend brine (about 367 t of salt per day, in channel 88) and produced water (about 96 t per day, in channel 82). The loads are the sum of the ions in the model input files.
+3. **Point sources (daily, 2000–2025).** Two constant daily loads are added to the river. The first is the natural brine at Malaga Bend (assumed at about 367 t of salt per day, in channel 88). The second is a **test release of produced water** (about 96 t per day, in channel 82): its site, flow and quality are placeholders used to exercise the model, not a decided release. The scenarios will place the produced water at different locations and test different qualities.
 4. **Irrigation water.** Water applied to fields carries a fixed concentration (chloride 600 g/m³), so irrigation adds salt to the soil.
 5. **Reservoirs.** They have no salt source of their own: they pass upstream salt through and concentrate it by evaporation.
 
 <p align="center"><a href="https://raw.githubusercontent.com/spark-hydro/txpwc-dashboard/main/resources/content/images/solute_salt_inputs_map.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/spark-hydro/txpwc-dashboard/main/resources/content/images/solute_salt_inputs_map.png" width="650" style="cursor:zoom-in;"></a></p>
 
-*Figure 6. Where and how salt enters the model. The map shows the three starting-salt zones of the groundwater, the five reservoirs and the two point sources. Model inputs only; no simulation results are shown. Tap / click to zoom.*
+*Figure 6. Where and how salt enters the model. The map shows the three starting-salt zones of the groundwater, the five reservoirs, the natural brine at Malaga Bend and the placeholder produced-water release. Model inputs only; no simulation results are shown. Tap / click to zoom.*
 
-The concentrations and loads of these sources are working assumptions used to build the model, and they will be replaced as measured data become available.
+The concentrations and loads of these sources are working assumptions used to build the model, and they will be replaced as measured data and the release scenarios become available.
 
 ## Parameterization and Calibration Uncertainty
 
