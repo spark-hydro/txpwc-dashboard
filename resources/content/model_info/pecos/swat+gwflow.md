@@ -93,7 +93,7 @@ This is important for the TxPWC project because treated produced water assessmen
 4. **Irrigation water.** Water applied to fields carries a fixed concentration (chloride 600 g/m³), so irrigation adds salt to the soil.
 5. **Reservoirs.** They have no salt source of their own: they pass upstream salt through and concentrate it by evaporation.
 
-<p align="center"><a href="https://raw.githubusercontent.com/spark-hydro/txpwc-dashboard/main/resources/content/images/solute_salt_inputs_map.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/spark-hydro/txpwc-dashboard/main/resources/content/images/solute_salt_inputs_map.png" width="1000" style="cursor:zoom-in;"></a></p>
+<p align="center"><a href="https://raw.githubusercontent.com/spark-hydro/txpwc-dashboard/main/resources/content/images/solute_salt_inputs_map.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/spark-hydro/txpwc-dashboard/main/resources/content/images/solute_salt_inputs_map.png" width="650" style="cursor:zoom-in;"></a></p>
 
 *Figure 6. Where and how salt enters the model. The map shows the three starting-salt zones of the groundwater, the five reservoirs and the two point sources. Model inputs only; no simulation results are shown. Tap / click to zoom.*
 
