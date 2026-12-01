@@ -12,13 +12,9 @@ The current Pecos River model domain includes:
 - **Land use:** 19 SWAT land use classes, mostly rangeland and shrub (about 91 %), with cropland about 9 %  
 - **Soils:** about 1,375 gSSURGO map units
 
-<p align="center"><a href="https://raw.githubusercontent.com/spark-hydro/txpwc-dashboard/main/resources/content/images/study_area.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/spark-hydro/txpwc-dashboard/main/resources/content/images/study_area.png" width="500" style="cursor:zoom-in;"></a></p>
-
-*Figure 1. Pecos River Basin study area. Tap / click to zoom.*
-
 <p align="center"><a href="https://raw.githubusercontent.com/spark-hydro/txpwc-dashboard/main/resources/content/images/model_domain.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/spark-hydro/txpwc-dashboard/main/resources/content/images/model_domain.png" width="600" style="cursor:zoom-in;"></a></p>
 
-*Figure 2. Model domain: the 309 subbasins, the main river network and the five reservoirs, over terrain elevation. Tap / click to zoom.*
+*Figure 1. Pecos River Basin study area and model domain: the 309 subbasins, the main river network and the five reservoirs, over terrain elevation. Tap / click to zoom.*
 
 ## SWAT+gwflow Model Construction
 
@@ -41,7 +37,7 @@ In this project, the framework is used to simulate:
 
 <p align="center"><a href="https://raw.githubusercontent.com/spark-hydro/txpwc-dashboard/main/resources/content/images/swat+gwflow_framework.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/spark-hydro/txpwc-dashboard/main/resources/content/images/swat+gwflow_framework.png" width="1000" style="cursor:zoom-in;"></a></p>
 
-*Figure 3. SWAT+gwflow conceptual framework used in the Pecos River Basin. Tap / click to zoom.*
+*Figure 2. SWAT+gwflow conceptual framework used in the Pecos River Basin. Tap / click to zoom.*
 
 ## Model Inputs and Configuration
 
@@ -65,7 +61,13 @@ The development workflow includes:
 
 <p align="center"><a href="https://raw.githubusercontent.com/spark-hydro/txpwc-dashboard/main/resources/content/images/model_setup.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/spark-hydro/txpwc-dashboard/main/resources/content/images/model_setup.png" width="1000" style="cursor:zoom-in;"></a></p>
 
-*Figure 4. Land use, soil hydrologic group and slope classes used to build the 29,644 HRUs. Tap / click to zoom.*
+*Figure 3. Land use, soil hydrologic group and slope classes used to build the 29,644 HRUs. Tap / click to zoom.*
+
+**From landscape units to HRUs.** QSWAT+ first splits every landscape unit into all the combinations of land use, soil and slope: **275,886 combinations** in this basin. It then removes the small ones, using thresholds of **5 % (land use), 15 % (soil) and 8 % (slope)** of the subbasin, and gives their area, in proportion, to the combinations that remain. The model keeps **29,644 HRUs**, about 11 % of the combinations. The polygons of the kept HRUs cover 63 % of the basin; the other 37 % is area that was merged into them.
+
+<p align="center"><a href="https://raw.githubusercontent.com/spark-hydro/txpwc-dashboard/main/resources/content/images/model_hrus.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/spark-hydro/txpwc-dashboard/main/resources/content/images/model_hrus.png" width="1000" style="cursor:zoom-in;"></a></p>
+
+*Figure 4. The 29,644 HRUs of the production model (left) and the HRUs of one subbasin coloured by land use (right). Tap / click to zoom.*
 
 ## Solute Transport and Produced Water Representation
 
