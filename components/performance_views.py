@@ -25,6 +25,7 @@ from core.io.climate_reader import (
 from core.io.groundwater_reader import read_groundwater_by_month, read_river_salinity_by_month, read_soil_salt_by_year
 from core.io.gw_calibration_reader import read_gw_calibration_pairs, read_gw_calibration_wells
 from components.data_download import Family, render_download_panel
+from components.map_view_keeper import keep_observation_map_view
 from core.io.reservoir_reader import read_reservoirs_meta, read_reservoirs_monthly
 from core.io.salinity_reader import read_salinity_sites
 from core.io.salinity_simulation_reader import (
@@ -250,6 +251,7 @@ def render_observation_view(bundle, context) -> None:
             fig, width="stretch", on_select="rerun", selection_mode=("points", "box", "lasso"),
             config={"scrollZoom": True, "displayModeBar": True}, key=map_key,
         )
+        keep_observation_map_view()
 
     st.caption(
         "Click a point — or a subbasin — to chart it below. The highlighted ring and outline mark what the charts are showing. "
