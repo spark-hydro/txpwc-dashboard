@@ -16,15 +16,15 @@ Pick the question closest to yours. Each button opens the tool in its **Example:
 
 ## What the runs show
 
-For every volume between **0.84 and 25 MGD**, the fraction of a discharge that reaches a given point is the same. Only the release site matters:
+For every volume between **0.84 and 25 MGD**, the fraction of a discharge that reaches a given point is the same. Only the release site, and the period of the run, matter:
 
-| Release site | Share reaching the Girvin gauge | Share reaching the river mouth |
-|---|---|---|
-| A | 56 % | 43 % |
-| B | 72 % | 55 % |
-| C | 100 % | 76 % |
+| Release site | Reaching the Girvin gauge | Reaching the river mouth, 2003–2009 | Reaching the river mouth, 2022–2025 |
+|---|---|---|---|
+| A, Orla / Salt Creek | 56 % | 43 % | 37 % |
+| B, Pecos / Barstow | 72 % | 55 % | 48 % |
+| C, Girvin | 100 % | 76 % | 67 % |
 
-For example, of every 10 MGD released at site B, about 7.2 MGD is still in the river at the Girvin gauge. Because the fraction does not change with volume, a surrogate of the model can answer any volume inside the range without another run.
+The share at Girvin is the same in both periods; the share at the mouth is lower in the recent years. The tool answers with 2022–2025 unless you ask for 2003–2009. For example, of every 10 MGD released at site B, about 7.2 MGD is still in the river at Girvin. Because the fraction does not change with volume, a surrogate of the model can answer any volume inside the range without another run.
 
 ## How it answers
 

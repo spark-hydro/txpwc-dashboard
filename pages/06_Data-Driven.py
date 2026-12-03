@@ -1,3 +1,5 @@
+from urllib.parse import quote
+
 import streamlit as st
 
 from components.sidebar import render_sidebar
@@ -9,6 +11,16 @@ from core.utils.visual_kit import Card, HeroStat, render_cards, render_cta, rend
 # The tool that answers questions from the finished runs, opened on its Pecos tab.
 # One place to change the link.
 ASK_RUNS_URL = "https://dauresy.github.io/check/#pecos"
+# Turn on once the tool is published with support for "#pecos&q=<question>": each button then
+# opens the tool with its question already asked. Before that, "#pecos&q=..." would not open
+# the Pecos tab at all, so the buttons keep the plain "#pecos" link.
+TOOL_TAKES_QUESTION = False
+
+
+def tool_url(question: str | None = None) -> str:
+    if TOOL_TAKES_QUESTION and question:
+        return f"{ASK_RUNS_URL}&q={quote(question)}"
+    return ASK_RUNS_URL
 
 # Page config
 st.set_page_config(
@@ -77,29 +89,34 @@ else:
             "🌊", "How much of my release reaches the river downstream?",
             '<div class="vk-card-quote">“Release 10 MGD at site B”</div>'
             "Shows the share of the discharge that is still in the river at each gauge along "
-            "400 km, and the part of the river that is discharged water.",
-            card_id="q-reach", status="live", action=("Try it ↗", ASK_RUNS_URL),
+            "400 km. For 10 MGD at site B, 72 % of it is still in the river at Girvin. "
+            "Also works in Spanish: “Libera 10 MGD en el sitio B”.",
+            card_id="q-reach", status="live",
+            action=("Try it ↗", tool_url("Release 10 MGD at site B")),
         ),
         Card(
             "⚖️", "Which site raises low flow the most?",
             '<div class="vk-card-quote">“Compare sites A, B and C at 25 MGD”</div>'
-            "Puts the sites side by side: the flow-duration curve with and without the "
-            "discharge, and where the low flow rises most.",
-            card_id="q-sites", status="live", action=("Try it ↗", ASK_RUNS_URL),
+            "Puts the three sites (A, Orla / Salt Creek; B, Pecos / Barstow; C, Girvin) side by "
+            "side: how much reaches Girvin and the mouth, and how the low flow changes.",
+            card_id="q-sites", status="live",
+            action=("Try it ↗", tool_url("Compare sites A, B and C at 25 MGD")),
         ),
         Card(
             "🌵", "What happens in a dry year, or in summer?",
             '<div class="vk-card-quote">“Release 10 MGD at site A in the dry year 2003”</div>'
-            "Choose the whole year, the dry year 2003 or June to September, and see the change "
-            "month by month.",
-            card_id="q-season", status="live", action=("Try it ↗", ASK_RUNS_URL),
+            "Choose the whole year, the dry year 2003 or June to September. In the dry year, 55 % "
+            "of a 10 MGD release at site A is still in the river at Girvin.",
+            card_id="q-season", status="live",
+            action=("Try it ↗", tool_url("Release 10 MGD at site A in the dry year 2003")),
         ),
         Card(
             "🔎", "Why should I believe the answer?",
             '<div class="vk-card-quote">Open “Why this reply?” under any answer</div>'
             "Every reply shows the scores and probabilities behind it. If no finished run "
             "covers the question, it says so instead of inventing a number.",
-            card_id="q-trust", status="live", action=("See it work ↗", ASK_RUNS_URL),
+            card_id="q-trust", status="live",
+            action=("See it work ↗", tool_url("Release 10 MGD at site B")),
         ),
     ])
 
