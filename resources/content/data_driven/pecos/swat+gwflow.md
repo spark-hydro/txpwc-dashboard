@@ -2,23 +2,21 @@
 
 ## Overview
 
-A full physics-based run of SWAT+gwflow is expensive. When a stakeholder asks *"what if we released here instead, at half the volume?"*, waiting on a complete simulation for every variation does not scale.
+When someone asks *"what if we released treated water here, at this volume, in a dry year?"*, a full SWAT+gwflow simulation can take a long time. This tool answers from the **14 simulations already finished**, in seconds, in English or Spanish, and says plainly when no finished simulation covers the question.
 
-The data-driven layer answers from the runs that are **already done**, and sends only the questions no run covers to the physical model. Today it works for **Pecos streamflow**: it reads a question in plain language, finds the matching SWAT+gwflow run and reports how the river changes.
-
-No machine-learning model is trained yet. The base today is the set of physical runs plus one rule found in them: the share of a discharge that reaches each point of the river does not depend on the volume (see below).
+Today it covers **Pecos streamflow**. Salinity and water quality are not included yet.
 
 <!-- SPLIT:hero -->
 
-## What works today
+## What do you want to know?
 
-Pecos, streamflow only.
+Pick the question closest to yours. Each button opens the tool in its **Example: Pecos** tab.
 
-<!-- SPLIT:live-cards -->
+<!-- SPLIT:question-cards -->
 
 ## What the runs show
 
-For every volume between **0.84 and 25 MGD**, the fraction of a discharge that reaches a given point is the same. Only the site matters:
+For every volume between **0.84 and 25 MGD**, the fraction of a discharge that reaches a given point is the same. Only the release site matters:
 
 | Release site | Share reaching the Girvin gauge | Share reaching the river mouth |
 |---|---|---|
@@ -26,7 +24,34 @@ For every volume between **0.84 and 25 MGD**, the fraction of a discharge that r
 | B | 72 % | 55 % |
 | C | 100 % | 76 % |
 
-With this, a surrogate of the model can answer any volume inside that range without another run.
+For example, of every 10 MGD released at site B, about 7.2 MGD is still in the river at the Girvin gauge. Because the fraction does not change with volume, a surrogate of the model can answer any volume inside the range without another run.
+
+## How it answers
+
+1. **You ask**, by typing or speaking: *"Release 10 MGD at site B"*, or *"Libera 10 MGD en el sitio B"*.
+2. **The equations weigh the finished runs.** Each run gets a score from what you wrote and becomes a probability (equation E1). Runs whose site, volume, schedule or years differ from your words are ruled out.
+3. **It decides how to reply** (equations E1 to E4):
+   - one run clearly matches: it answers with that run's numbers;
+   - it is unsure: it asks the one question that helps most;
+   - no run fits: it declines. It never fills the gap with a guess.
+4. **You can check the arithmetic.** The **"Why this reply?"** panel shows the scores and probabilities behind every reply. The same equations are also shown over the 16 states of a recorded test case.
+
+### How it differs from a general chat assistant
+
+| | A general chat assistant | This tool |
+|---|---|---|
+| Where the numbers come from | Generated text, which can sound right and be wrong | Only the 14 finished SWAT+gwflow runs |
+| When it is unsure | Usually answers anyway | Asks one question, or declines |
+| Can you see why | Rarely | Every reply has its arithmetic on screen |
+| Where your question goes | Usually a company server | Stays in your browser |
+
+No machine-learning model is trained here. The base is the physical runs, a rule found in them (the constant fraction above) and the decision equations. In the recorded 16-state test case, the costs of asking and of a wrong answer are assumptions, so that case shows how the decisions behave, not a measured accuracy.
+
+## Your questions stay on your computer
+
+<!-- SPLIT:privacy-cards -->
+
+The same page can also scan your own SWAT+, SWAT2012 or MODFLOW model folder for known problems before you run it, with the same privacy.
 
 ## What comes next
 

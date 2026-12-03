@@ -6,7 +6,8 @@ from core.utils.content import load_data_driven, get_data_driven_path
 from core.utils.page_content import build_outline_and_html, render_floating_outline
 from core.utils.visual_kit import Card, HeroStat, render_cards, render_cta, render_hero_stats
 
-# The tool that answers questions from the finished runs. One place to change the link.
+# The tool that answers questions from the finished runs, opened on its Pecos tab.
+# One place to change the link.
 ASK_RUNS_URL = "https://dauresy.github.io/check/#pecos"
 
 # Page config
@@ -27,7 +28,8 @@ md_text = load_data_driven(context.basin_id, context.model_type)
 # markdown fragments. Other basins fall back to a single, unsplit render.
 SPLIT_MARKERS = [
     "<!-- SPLIT:hero -->",
-    "<!-- SPLIT:live-cards -->",
+    "<!-- SPLIT:question-cards -->",
+    "<!-- SPLIT:privacy-cards -->",
     "<!-- SPLIT:roadmap-cards -->",
     "<!-- SPLIT:limits -->",
 ]
@@ -56,49 +58,75 @@ else:
     st.markdown(htmls[0], unsafe_allow_html=True)
 
     render_hero_stats([
-        HeroStat("14", "SWAT+gwflow runs behind every answer", anchor="ask-runs", cue="See how it answers"),
+        HeroStat("14", "finished SWAT+gwflow runs behind every answer", anchor="q-trust", cue="Why believe it"),
         HeroStat("0.84–25 MGD", "volume range one fraction covers"),
-        HeroStat("400 km", "of river followed from the release", anchor="river-effects", cue="See the four views"),
+        HeroStat("400 km", "of river followed from the release", anchor="q-reach", cue="See what it shows"),
         HeroStat("Flow only", "no salinity or water quality yet"),
     ])
     render_cta(
         "💬", "Ask the runs",
-        "Type or speak, in English or Spanish, where to release and how much, for example "
-        "“Release 10 MGD at site B” or “Compare sites A, B and C at 25 MGD”. "
-        "It opens in the “Example: Pecos” tab.",
+        "Type or speak, in English or Spanish, where to release and how much. "
+        "It opens in the “Example: Pecos” tab. Nothing you write leaves your computer.",
         ASK_RUNS_URL, "Open the tool ↗",
     )
 
-    # 2. What works today.
+    # 2. The questions a stakeholder arrives with, each with a way in.
     st.markdown(htmls[1], unsafe_allow_html=True)
     render_cards([
         Card(
-            "💬", "Ask the runs",
-            "Write or say where to release and how much, in English or Spanish. It answers from the "
-            "14 finished runs, asks for what is missing, and says clearly when no run covers the "
-            "question. It never invents a number. Speech is recognised on your own computer and the "
-            "audio does not leave it.",
-            card_id="ask-runs", status="live",
+            "🌊", "How much of my release reaches the river downstream?",
+            '<div class="vk-card-quote">“Release 10 MGD at site B”</div>'
+            "Shows the share of the discharge that is still in the river at each gauge along "
+            "400 km, and the part of the river that is discharged water.",
+            card_id="q-reach", status="live", action=("Try it ↗", ASK_RUNS_URL),
         ),
         Card(
-            "🌊", "Effects on the river",
-            "Four views: how much of the discharge stays in the river along 400 km, the flow-duration "
-            "curve with and without the discharge, which site raises low flow the most and where, and "
-            "the change month by month.",
-            card_id="river-effects", status="live",
+            "⚖️", "Which site raises low flow the most?",
+            '<div class="vk-card-quote">“Compare sites A, B and C at 25 MGD”</div>'
+            "Puts the sites side by side: the flow-duration curve with and without the "
+            "discharge, and where the low flow rises most.",
+            card_id="q-sites", status="live", action=("Try it ↗", ASK_RUNS_URL),
         ),
         Card(
-            "⚖️", "Answer, ask or decline",
-            "The design equations decide each reply, and a “Why this reply?” panel shows the "
-            "calculation. They are also shown over the 16 states of a recorded test case.",
-            card_id="decide", status="live",
+            "🌵", "What happens in a dry year, or in summer?",
+            '<div class="vk-card-quote">“Release 10 MGD at site A in the dry year 2003”</div>'
+            "Choose the whole year, the dry year 2003 or June to September, and see the change "
+            "month by month.",
+            card_id="q-season", status="live", action=("Try it ↗", ASK_RUNS_URL),
+        ),
+        Card(
+            "🔎", "Why should I believe the answer?",
+            '<div class="vk-card-quote">Open “Why this reply?” under any answer</div>'
+            "Every reply shows the scores and probabilities behind it. If no finished run "
+            "covers the question, it says so instead of inventing a number.",
+            card_id="q-trust", status="live", action=("See it work ↗", ASK_RUNS_URL),
         ),
     ])
 
-    # 3. Key finding (markdown), up to the "What comes next" heading.
+    # 3. Key finding, how it answers, how it differs from a chat assistant.
     st.markdown(htmls[2], unsafe_allow_html=True)
 
-    # 4. Next and planned, side by side in one grid so the status pills carry the order.
+    # 4. Privacy.
+    render_cards([
+        Card(
+            "🔒", "Nothing is uploaded",
+            "Your typed questions stay in the page, and the results of the 14 runs are inside "
+            "it. No question and no model file is sent to any server.",
+        ),
+        Card(
+            "🎙️", "Voice stays local",
+            "If you speak, a small speech model (Whisper) turns the audio into text inside "
+            "your browser. The audio is never sent anywhere.",
+        ),
+        Card(
+            "📥", "One-time downloads",
+            "The first visit loads some libraries, and the speech model if you use voice, from "
+            "a public content network. Nothing you wrote or said is sent with those requests.",
+        ),
+    ])
+    st.markdown(htmls[3], unsafe_allow_html=True)
+
+    # 5. Next and planned, in one grid so the status pills carry the order.
     render_cards([
         Card(
             "🧮", "Volumes between runs",
@@ -136,9 +164,9 @@ else:
         ),
     ])
 
-    # 5. Inputs and outputs, then the limits.
-    st.markdown(htmls[3], unsafe_allow_html=True)
+    # 6. Inputs and outputs, then the limits.
     st.markdown(htmls[4], unsafe_allow_html=True)
+    st.markdown(htmls[5], unsafe_allow_html=True)
     st.warning(
         "- **Flow only.** There is no salinity or water quality yet.\n"
         "- **Uncalibrated model.** Its flows in 2003–2009 are 2.5 to 6 times the measured ones, so read "
@@ -146,6 +174,8 @@ else:
         "- **Scenarios, not permits.** Two volumes (4.2 and 0.84 MGD) match permit requests; 10 and "
         "25 MGD are illustrative.\n"
         "- **Development build of SWAT+.** The model uses a patch so that GWFLOW water reaches river "
-        "flow. The runs will be repeated with another binary and with recent years.",
+        "flow. The runs will be repeated with another binary and with recent years.\n"
+        "- **Decision accuracy not measured yet.** In the recorded test case the costs and the "
+        "accuracy of each action are assumptions.",
         icon="⚠️",
     )
