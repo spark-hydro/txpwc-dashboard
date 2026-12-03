@@ -7,7 +7,7 @@ from core.utils.page_content import build_outline_and_html, render_floating_outl
 from core.utils.visual_kit import Card, HeroStat, render_cards, render_cta, render_hero_stats
 
 # The tool that answers questions from the finished runs. One place to change the link.
-ASK_RUNS_URL = "https://dauresy.github.io/check/"
+ASK_RUNS_URL = "https://dauresy.github.io/check/#pecos"
 
 # Page config
 st.set_page_config(
@@ -64,7 +64,8 @@ else:
     render_cta(
         "💬", "Ask the runs",
         "Type or speak, in English or Spanish, where to release and how much, for example "
-        "“Release 10 MGD at site B” or “Compare sites A, B and C at 25 MGD”.",
+        "“Release 10 MGD at site B” or “Compare sites A, B and C at 25 MGD”. "
+        "It opens in the “Example: Pecos” tab.",
         ASK_RUNS_URL, "Open the tool ↗",
     )
 
