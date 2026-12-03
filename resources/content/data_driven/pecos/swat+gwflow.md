@@ -2,20 +2,43 @@
 
 ## Overview
 
-A full physics-based run of SWAT+gwflow is expensive. When a stakeholder asks *"what if we released here instead, in August, at half the volume?"*, waiting on a complete simulation for every variation doesn't scale.
+A full physics-based run of SWAT+gwflow is expensive. When a stakeholder asks *"what if we released here instead, at half the volume?"*, waiting on a complete simulation for every variation does not scale.
 
-Machine learning is the shortcut — **not a replacement for SWAT+gwflow, but a fast approximation trained on it.** Learn from the runs already completed, then screen hundreds of alternatives in the time one full simulation would take, and send only the promising ones to the physical model.
+The data-driven layer answers from the runs that are **already done**, and sends only the questions no run covers to the physical model. Today it works for **Pecos streamflow**: it reads a question in plain language, finds the matching SWAT+gwflow run and reports how the river changes.
 
-## What's Planned
+No machine-learning model is trained yet. The base today is the set of physical runs plus one rule found in them: the share of a discharge that reaches each point of the river does not depend on the volume (see below).
 
-🚧 **Nothing on this page is running yet.** The cards below are the intended data-driven layer, built once the reservoir and salinity modules are in place.
+<!-- SPLIT:hero -->
 
-## What It Would Learn From
+## What works today
 
-**Inputs:** precipitation · temperature · upstream flow · release amount and timing · basin and reach attributes · simulated states from SWAT+gwflow
+Pecos, streamflow only.
 
-**Outputs:** streamflow at selected stations · salinity and constituent concentrations · residual corrections · threshold-exceedance probabilities
+<!-- SPLIT:live-cards -->
 
-## Status
+## What the runs show
 
-🚧 **Planned** — this page populates once the reservoir and salinity modules are added to the calibrated SWAT+gwflow model (see Hydrology and [Scenarios](/Scenarios)), giving the surrogate real scenario output to train on.
+For every volume between **0.84 and 25 MGD**, the fraction of a discharge that reaches a given point is the same. Only the site matters:
+
+| Release site | Share reaching the Girvin gauge | Share reaching the river mouth |
+|---|---|---|
+| A | 56 % | 43 % |
+| B | 72 % | 55 % |
+| C | 100 % | 76 % |
+
+With this, a surrogate of the model can answer any volume inside that range without another run.
+
+## What comes next
+
+<!-- SPLIT:roadmap-cards -->
+
+## Inputs and outputs
+
+| | Today | Later |
+|---|---|---|
+| **Inputs** | release site, volume, calendar (whole year, dry year 2003, June to September), observed USGS flow | recent years, other binaries of SWAT+ |
+| **Outputs** | flow change at 10 points, share of the discharge reaching each gauge, share of the river that is discharged water, flow-duration curves, monthly changes | salinity, probability of passing a threshold |
+
+<!-- SPLIT:limits -->
+
+## Limits to keep in mind

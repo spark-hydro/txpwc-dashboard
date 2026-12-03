@@ -1,14 +1,13 @@
-import re
-from pathlib import Path
-
 import streamlit as st
 
 from components.sidebar import render_sidebar
 from config.settings import APP_ICON, APP_TITLE
-from core.utils.content import load_model_info, get_model_info_path
-from core.utils.page_content import build_outline_and_html, render_floating_outline
 from core.utils.content import load_data_driven, get_data_driven_path
-from core.utils.visual_kit import Card, render_cards
+from core.utils.page_content import build_outline_and_html, render_floating_outline
+from core.utils.visual_kit import Card, HeroStat, render_cards, render_cta, render_hero_stats
+
+# The tool that answers questions from the finished runs. One place to change the link.
+ASK_RUNS_URL = "https://dauresy.github.io/check/"
 
 # Page config
 st.set_page_config(
@@ -24,46 +23,128 @@ context = render_sidebar()
 md_file_path = get_data_driven_path(context.basin_id, context.model_type)
 md_text = load_data_driven(context.basin_id, context.model_type)
 
-# Build outline + rendered markdown/html
-toc, rendered_md = build_outline_and_html(md_text, md_file_path)
+# The Pecos content has <!-- SPLIT:... --> markers so cards can be injected between
+# markdown fragments. Other basins fall back to a single, unsplit render.
+SPLIT_MARKERS = [
+    "<!-- SPLIT:hero -->",
+    "<!-- SPLIT:live-cards -->",
+    "<!-- SPLIT:roadmap-cards -->",
+    "<!-- SPLIT:limits -->",
+]
+has_splits = all(marker in md_text for marker in SPLIT_MARKERS)
+
+if has_splits:
+    frags = []
+    rest = md_text
+    for marker in SPLIT_MARKERS:
+        head, rest = rest.split(marker)
+        frags.append(head)
+    frags.append(rest)
+    built = [build_outline_and_html(f, md_file_path) for f in frags]
+    toc = [item for t, _ in built for item in t]
+    htmls = [h for _, h in built]
+else:
+    toc, rendered_md = build_outline_and_html(md_text, md_file_path)
 
 # Show floating outline
 st.html(render_floating_outline(toc))
 
-# Render content
-st.markdown(rendered_md, unsafe_allow_html=True)
+if not has_splits:
+    st.markdown(rendered_md, unsafe_allow_html=True)
+else:
+    # 1. Overview, then the headline numbers and the way in.
+    st.markdown(htmls[0], unsafe_allow_html=True)
 
-# The planned ML layer, as cards rather than a wall of table rows.
-if context.basin_id == "Pecos":
+    render_hero_stats([
+        HeroStat("14", "SWAT+gwflow runs behind every answer", anchor="ask-runs", cue="See how it answers"),
+        HeroStat("0.84–25 MGD", "volume range one fraction covers"),
+        HeroStat("400 km", "of river followed from the release", anchor="river-effects", cue="See the four views"),
+        HeroStat("Flow only", "no salinity or water quality yet"),
+    ])
+    render_cta(
+        "💬", "Ask the runs",
+        "Type or speak, in English or Spanish, where to release and how much, for example "
+        "“Release 10 MGD at site B” or “Compare sites A, B and C at 25 MGD”.",
+        ASK_RUNS_URL, "Open the tool ↗",
+    )
+
+    # 2. What works today.
+    st.markdown(htmls[1], unsafe_allow_html=True)
     render_cards([
         Card(
-            "⚡", "Surrogate model",
-            "Learn from SWAT+gwflow runs to emulate its output, so a new scenario can "
-            "be screened in moments instead of waiting on a full physical simulation.",
+            "💬", "Ask the runs",
+            "Write or say where to release and how much, in English or Spanish. It answers from the "
+            "14 finished runs, asks for what is missing, and says clearly when no run covers the "
+            "question. It never invents a number. Speech is recognised on your own computer and the "
+            "audio does not leave it.",
+            card_id="ask-runs", status="live",
+        ),
+        Card(
+            "🌊", "Effects on the river",
+            "Four views: how much of the discharge stays in the river along 400 km, the flow-duration "
+            "curve with and without the discharge, which site raises low flow the most and where, and "
+            "the change month by month.",
+            card_id="river-effects", status="live",
+        ),
+        Card(
+            "⚖️", "Answer, ask or decline",
+            "The design equations decide each reply, and a “Why this reply?” panel shows the "
+            "calculation. They are also shown over the 16 states of a recorded test case.",
+            card_id="decide", status="live",
+        ),
+    ])
+
+    # 3. Key finding (markdown), up to the "What comes next" heading.
+    st.markdown(htmls[2], unsafe_allow_html=True)
+
+    # 4. Next and planned, side by side in one grid so the status pills carry the order.
+    render_cards([
+        Card(
+            "🧮", "Volumes between runs",
+            "Answer an in-between volume with the fixed fraction and label it “calculated, not run”. "
+            "Decline anything outside 0.84–25 MGD or at a site that was not simulated.",
+            status="next",
+        ),
+        Card(
+            "📡", "Correct with the gauges",
+            "Apply the change the model computes to the observed flow of a recent year, to see what "
+            "a discharge in 2025 would add to the river as it really is.",
+            status="next",
+        ),
+        Card(
+            "🎯", "Choose the next run",
+            "Pick which run to do next using value-of-information and coverage equations, so each "
+            "new simulation adds the most.",
+            status="next",
+        ),
+        Card(
+            "🗺️", "Prediction in space and time",
+            "Capture how flow evolves across the basin and through time, not only at one gauge.",
             status="planned",
         ),
         Card(
-            "🎯", "Residual learning",
-            "Train on where the physical model misses the observations, then correct "
-            "for that bias — station by station, regime by regime.",
-            status="planned",
-        ),
-        Card(
-            "🗺️", "Spatiotemporal prediction",
-            "Capture how flow and salinity evolve across the basin and through time, "
-            "not just at a single gauge.",
-            status="planned",
-        ),
-        Card(
-            "🔍", "Feature importance",
-            "Rank which drivers — rainfall, release timing, land use, upstream flow — "
-            "actually move the outcome, and by how much.",
+            "🔍", "Variable importance",
+            "Rank which drivers move the outcome, and by how much.",
             status="planned",
         ),
         Card(
             "🚦", "Risk classification",
-            "Flag which scenarios are likely to push a constituent past a regulatory "
-            "or ecological threshold, before anyone runs them in full.",
+            "Flag which scenarios are likely to pass a regulatory or ecological threshold. It needs "
+            "the salinity module first.",
             status="planned",
         ),
     ])
+
+    # 5. Inputs and outputs, then the limits.
+    st.markdown(htmls[3], unsafe_allow_html=True)
+    st.markdown(htmls[4], unsafe_allow_html=True)
+    st.warning(
+        "- **Flow only.** There is no salinity or water quality yet.\n"
+        "- **Uncalibrated model.** Its flows in 2003–2009 are 2.5 to 6 times the measured ones, so read "
+        "the changes in m³/s, not the percentages.\n"
+        "- **Scenarios, not permits.** Two volumes (4.2 and 0.84 MGD) match permit requests; 10 and "
+        "25 MGD are illustrative.\n"
+        "- **Development build of SWAT+.** The model uses a patch so that GWFLOW water reaches river "
+        "flow. The runs will be repeated with another binary and with recent years.",
+        icon="⚠️",
+    )
