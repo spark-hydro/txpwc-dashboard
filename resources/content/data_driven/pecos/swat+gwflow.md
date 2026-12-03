@@ -61,8 +61,8 @@ The same page can also scan your own SWAT+, SWAT2012 or MODFLOW model folder for
 
 | | Today | Later |
 |---|---|---|
-| **Inputs** | release site, volume, calendar (whole year, dry year 2003, June to September), observed USGS flow | recent years, other binaries of SWAT+ |
-| **Outputs** | flow change at 10 points, share of the discharge reaching each gauge, share of the river that is discharged water, flow-duration curves, monthly changes | salinity, probability of passing a threshold |
+| **Inputs** | release site, volume, calendar (whole year, dry year 2003, June to September), observed USGS flow | other binaries of SWAT+ |
+| **Outputs** | flow change at 10 points, share of the discharge reaching each gauge, share of the river that is discharged water, days with almost no flow before and after, month-by-month flow at Girvin, 2003–2009 against 2022–2025, flow-duration curves | salinity, probability of passing a threshold |
 
 <!-- SPLIT:limits -->
 

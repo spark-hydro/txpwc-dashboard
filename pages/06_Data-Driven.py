@@ -11,10 +11,10 @@ from core.utils.visual_kit import Card, HeroStat, render_cards, render_cta, rend
 # The tool that answers questions from the finished runs, opened on its Pecos tab.
 # One place to change the link.
 ASK_RUNS_URL = "https://dauresy.github.io/check/#pecos"
-# Turn on once the tool is published with support for "#pecos&q=<question>": each button then
-# opens the tool with its question already asked. Before that, "#pecos&q=..." would not open
-# the Pecos tab at all, so the buttons keep the plain "#pecos" link.
-TOOL_TAKES_QUESTION = False
+# The tool reads "#pecos&q=<question>": each button opens it on the Pecos tab with its question
+# already asked (the text after "#" never travels to a server). If it ever stops doing that,
+# set this to False so the buttons fall back to the plain "#pecos" link.
+TOOL_TAKES_QUESTION = True
 
 
 def tool_url(question: str | None = None) -> str:
@@ -111,6 +111,40 @@ else:
             action=("Try it ↗", tool_url("Release 10 MGD at site A in the dry year 2003")),
         ),
         Card(
+            "📋", "What would the permit applications add?",
+            '<div class="vk-card-quote">“What do the permit applications add?”</div>'
+            "Takes the volumes of the real applications (0.84 and 4.2 MGD, and 5.04 MGD together) "
+            "released at site A. With 4.2 MGD added, the observed median flow at Girvin would go "
+            "from 0.16 to 0.26 m³/s. These are the volumes of the applications, not a review of them.",
+            card_id="q-permits", status="live",
+            action=("Try it ↗", tool_url("What do the permit applications add?")),
+        ),
+        Card(
+            "🏜️", "How many nearly dry days would be left?",
+            '<div class="vk-card-quote">“How many dry days would 4.2 MGD at site A leave at Girvin?”</div>'
+            "Takes the observed USGS flow of each day and adds the change the model computes. "
+            "At Girvin in 2022–2025, the days under 0.1 m³/s would go from 29 % to 0 % of the days.",
+            card_id="q-dry", status="live",
+            action=("Try it ↗", tool_url("How many dry days would 4.2 MGD at site A leave at Girvin?")),
+        ),
+        Card(
+            "📅", "Which months matter most?",
+            '<div class="vk-card-quote">“Which months matter most at Girvin for 10 MGD at site A?”</div>'
+            "Month by month at the Girvin gauge. The river is lowest in August (0.06 m³/s), and "
+            "that is when 10 MGD from site A would be the biggest part of it (80 %).",
+            card_id="q-months", status="live",
+            action=("Try it ↗", tool_url("Which months matter most at Girvin for 10 MGD at site A?")),
+        ),
+        Card(
+            "⏳", "Does it matter which years?",
+            '<div class="vk-card-quote">“Compare 2003-2009 and 2022-2025 for 10 MGD at site A”</div>'
+            "The same release in the two sets of years, side by side. What reaches Girvin is the "
+            "same (56 %), but the recent river is far lower (median 0.16 m³/s against 0.70), so "
+            "the same water is a much bigger part of it.",
+            card_id="q-years", status="live",
+            action=("Try it ↗", tool_url("Compare 2003-2009 and 2022-2025 for 10 MGD at site A")),
+        ),
+        Card(
             "🔎", "Why should I believe the answer?",
             '<div class="vk-card-quote">Open “Why this reply?” under any answer</div>'
             "Every reply shows the scores and probabilities behind it. If no finished run "
@@ -152,12 +186,6 @@ else:
             status="next",
         ),
         Card(
-            "📡", "Correct with the gauges",
-            "Apply the change the model computes to the observed flow of a recent year, to see what "
-            "a discharge in 2025 would add to the river as it really is.",
-            status="next",
-        ),
-        Card(
             "🎯", "Choose the next run",
             "Pick which run to do next using value-of-information and coverage equations, so each "
             "new simulation adds the most.",
@@ -191,7 +219,7 @@ else:
         "- **Scenarios, not permits.** Two volumes (4.2 and 0.84 MGD) match permit requests; 10 and "
         "25 MGD are illustrative.\n"
         "- **Development build of SWAT+.** The model uses a patch so that GWFLOW water reaches river "
-        "flow. The runs will be repeated with another binary and with recent years.\n"
+        "flow. The runs will be repeated with another binary.\n"
         "- **Decision accuracy not measured yet.** In the recorded test case the costs and the "
         "accuracy of each action are assumptions.",
         icon="⚠️",
