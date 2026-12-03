@@ -70,7 +70,7 @@ else:
     st.markdown(htmls[0], unsafe_allow_html=True)
 
     render_hero_stats([
-        HeroStat("14", "finished SWAT+gwflow runs behind every answer", anchor="q-trust", cue="Why believe it"),
+        HeroStat("14", "release scenarios, each already run for two periods", anchor="q-trust", cue="Why believe it"),
         HeroStat("0.84–25 MGD", "volume range one fraction covers"),
         HeroStat("400 km", "of river followed from the release", anchor="q-reach", cue="See what it shows"),
         HeroStat("Flow only", "no salinity or water quality yet"),
@@ -105,7 +105,7 @@ else:
         Card(
             "🌵", "What happens in a dry year, or in summer?",
             '<div class="vk-card-quote">“Release 10 MGD at site A in the dry year 2003”</div>'
-            "Choose the whole year, the dry year 2003 or June to September. In the dry year, 55 % "
+            "Choose the whole year, a dry year (2003, or 2024 in the recent set) or June to September. In 2003, 55 % "
             "of a 10 MGD release at site A is still in the river at Girvin.",
             card_id="q-season", status="live",
             action=("Try it ↗", tool_url("Release 10 MGD at site A in the dry year 2003")),
@@ -161,7 +161,7 @@ else:
     render_cards([
         Card(
             "🔒", "Nothing is uploaded",
-            "Your typed questions stay in the page, and the results of the 14 runs are inside "
+            "Your typed questions stay in the page, and the results of the finished runs are inside "
             "it. No question and no model file is sent to any server.",
         ),
         Card(
@@ -216,8 +216,9 @@ else:
         "- **Flow only.** There is no salinity or water quality yet.\n"
         "- **Uncalibrated model.** Its flows in 2003–2009 are 2.5 to 6 times the measured ones, so read "
         "the changes in m³/s, not the percentages.\n"
-        "- **Scenarios, not permits.** Two volumes (4.2 and 0.84 MGD) match permit requests; 10 and "
-        "25 MGD are illustrative.\n"
+        "- **Scenarios, not proposals.** Sites A, B and C are points on the river in the model, not "
+        "proposed release locations. Only the volumes 0.84, 4.2 and 5.04 MGD come from real permit "
+        "applications; 10 and 25 MGD are illustrative, and B and C are hypothetical sites.\n"
         "- **Development build of SWAT+.** The model uses a patch so that GWFLOW water reaches river "
         "flow. The runs will be repeated with another binary.\n"
         "- **Decision accuracy not measured yet.** In the recorded test case the costs and the "

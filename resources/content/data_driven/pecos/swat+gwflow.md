@@ -2,7 +2,7 @@
 
 ## Overview
 
-When someone asks *"what if we released treated water here, at this volume, in a dry year?"*, a full SWAT+gwflow simulation can take a long time. This tool answers from the **14 simulations already finished**, in seconds, in English or Spanish, and says plainly when no finished simulation covers the question.
+When someone asks *"what if we released treated water here, at this volume, in a dry year?"*, a full SWAT+gwflow simulation can take a long time. This tool answers from the **14 release scenarios already simulated**, each for two sets of years (2003–2009 and 2022–2025), in seconds, in English or Spanish, and says plainly when no finished simulation covers the question. Every release in it is a hypothetical scenario, not a proposal.
 
 Today it covers **Pecos streamflow**. Salinity and water quality are not included yet.
 
@@ -40,10 +40,10 @@ The share at Girvin is the same in both periods; the share at the mouth is lower
 
 | | A general chat assistant | This tool |
 |---|---|---|
-| Where the numbers come from | Generated text, which can sound right and be wrong | Only the 14 finished SWAT+gwflow runs |
-| When it is unsure | Usually answers anyway | Asks one question, or declines |
-| Can you see why | Rarely | Every reply has its arithmetic on screen |
-| Where your question goes | Usually a company server | Stays in your browser |
+| Where the numbers come from | Generated text, which can sound right and be wrong | Only the finished SWAT+gwflow runs (14 scenarios, two periods) |
+| When it is unsure | May answer anyway | Asks one question, or declines |
+| Can you see why | Not usually | Every reply has its arithmetic on screen |
+| Where your question goes | Often a company server | Stays in your browser |
 
 No machine-learning model is trained here. The base is the physical runs, a rule found in them (the constant fraction above) and the decision equations. In the recorded 16-state test case, the costs of asking and of a wrong answer are assumptions, so that case shows how the decisions behave, not a measured accuracy.
 
