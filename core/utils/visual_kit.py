@@ -94,6 +94,19 @@ div.vk-hero-card { cursor: default; }
 .vk-card-src { font-size: .72rem; color: #64748b; }
 .vk-card-src a { color: #0e7490; text-decoration: none; }
 .vk-card-src a:hover { text-decoration: underline; }
+.vk-card-act { margin-top: 10px; }
+.vk-card-act a {
+    display: inline-block;
+    font-size: .82rem; font-weight: 700;
+    color: #0e7490 !important;
+    border: 1.5px solid #0e7490;
+    border-radius: 999px;
+    padding: 5px 14px;
+    text-decoration: none !important;
+    transition: background .15s ease, color .15s ease;
+}
+.vk-card-act a:hover { background: #0e7490; color: #ffffff !important; }
+.vk-card-quote { font-style: italic; color: #0e7490; font-size: .86rem; margin: 0 0 4px; }
 
 /* ---------- status pill ---------- */
 .vk-pill {
@@ -220,6 +233,9 @@ div.vk-hero-card { cursor: default; }
     .vk-card-text, .vk-phase-text { color: #cbd5e1; }
     .vk-card-src { color: #94a3b8; }
     .vk-card-src a { color: #67e8f9; }
+    .vk-card-act a { color: #67e8f9 !important; border-color: #67e8f9; }
+    .vk-card-act a:hover { background: #67e8f9; color: #0e2a35 !important; }
+    .vk-card-quote { color: #67e8f9; }
 }
 </style>
 """
@@ -241,6 +257,7 @@ class Card:
     card_id: str | None = None
     status: str | None = None  # key of STATUS_STYLES
     sources: list[tuple[str, str]] = field(default_factory=list)
+    action: tuple[str, str] | None = None  # (label, url): a button-like link at the foot of the card
 
 
 @dataclass
@@ -288,11 +305,17 @@ def render_cards(cards: list[Card]) -> None:
                 for label, url in c.sources
             )
             src = f'<div class="vk-card-src">Source: {links}</div>'
+        act = ""
+        if c.action:
+            label, url = c.action
+            act = (
+                f'<div class="vk-card-act"><a href="{url}" target="_blank" rel="noopener">{label}</a></div>'
+            )
         html.append(
             f'<div class="vk-card"{el_id}>{pill}'
             f'<div class="vk-card-icon">{c.icon}</div>'
             f'<div class="vk-card-title">{c.title}</div>'
-            f'<div class="vk-card-text">{c.text}</div>{src}</div>'
+            f'<div class="vk-card-text">{c.text}</div>{src}{act}</div>'
         )
     st.html(f'{VK_CSS}<div class="vk-grid">{"".join(html)}</div>')
 
